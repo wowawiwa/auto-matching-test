@@ -1,13 +1,14 @@
 import { db } from './src/db';
-import { runAutoMatching } from './src/matcher';
+import { runAutoMatching } from './src/runAutoMatching';
 
 async function main() {
-  await runAutoMatching('900997767');
-  await db.end();
+  const { eligible, matched } = await runAutoMatching('900997767');
+  console.log(`Matched ${matched} of ${eligible} eligible transactions`);
 }
 
-main().catch(async (e) => {
-  console.error(e);
-  await db.end();
-  process.exit(1);
-});
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  })
+  .finally(() => db.end());
